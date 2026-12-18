@@ -3,7 +3,7 @@ document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListe
 document.querySelectorAll('dialog .close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}}));
 document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{const original=button.querySelector('img');const expanded=document.querySelector('#photo-dialog img');expanded.src=original.src;expanded.alt=original.alt;document.querySelector('#photo-dialog').classList.toggle('watermarked',button.classList.contains('watermarked'));document.querySelector('#photo-dialog').showModal();}));
-document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#mode-title').textContent=button.dataset.mode;document.querySelector('#mode-dialog').showModal();}));
+document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>location.href='cardapio.html?modo='+encodeURIComponent(button.dataset.mode)));
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 
 // Navegação por categorias e carrossel de dois segundos.
